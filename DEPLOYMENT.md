@@ -1,7 +1,7 @@
 # Deployment Information
 
 ## Public URL
-https://<your-render-service>.onrender.com
+https://k5-l3b-day14-trananhdung-04037.onrender.com
 
 ## Platform
 Render (Web Service — Docker runtime + Render Key Value / Redis Free)
@@ -10,7 +10,7 @@ Render (Web Service — Docker runtime + Render Key Value / Redis Free)
 
 Đặt biến môi trường trước khi chạy kiểm tra:
 ```bash
-export BASE="https://<your-render-service>.onrender.com"
+export BASE="https://k5-l3b-day14-trananhdung-04037.onrender.com"
 export AGENT_API_KEY="<YOUR_AGENT_API_KEY>"
 ```
 

@@ -171,9 +171,9 @@ HTTP/1.1 200 OK
 ### Exercise 3.2: Deploy Agent Part 6 (`06-lab-complete/`) lên Render
 
 - **Platform:** Render (Web Service Docker + Render Key Value / Redis Free)
-- **Public URL:** *(điền sau khi deploy xong trên Render)*
+- **Public URL:** https://k5-l3b-day14-trananhdung-04037.onrender.com
 - **Screenshots:** `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png`
-- **Kết quả 4 lệnh tự kiểm CP6:** *(điền sau khi chạy test URL public)*
+- **Kết quả 4 lệnh tự kiểm CP6:** `GET /health` → `200`, `GET /ready` → `200` (kết nối thành công Render Key Value/Redis), `POST /ask` không key → `401`, `POST /ask` có `X-API-Key` → `200` (chi tiết trong `DEPLOYMENT.md` và `screenshots/test.png`).
 
 ### So sánh `railway.toml` và `render.yaml`
 
@@ -367,3 +367,6 @@ Một số thông số đo thực tế từ script chấm:
 | CP3 | Hỗ trợ phân tích cơ chế JWT, sliding window rate limiter và thiết kế Redis cost guard | Tóm tắt luồng auth, thuật toán rate limit và cách dùng Redis cho cost guard | Tự chạy `04-api-gateway/develop` và `production`, test `curl -i` thu output thật cho 401/403/200/429 (che token) |
 | CP4 | Hỗ trợ tổng hợp phân tích liveness/readiness, graceful shutdown và xử lý xung đột cổng 8080 bằng compose override tạm | Phân tích Part 5 và lệnh chạy stack 3 replicas + `test_stateless.py` | Tự chạy stack 3 agent + Redis + Nginx, xác nhận 5 request phân tán qua 3 instance và giữ đủ 10 messages trong Redis, sau đó dọn stack sạch |
 | CP5 | Hỗ trợ hoàn thiện các file TODO trong `06-lab-complete/` (`app/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example`, `railway.toml`, `render.yaml`) theo hợp đồng của bài lab | Mã nguồn đầy đủ cho 12 tiêu chí (env config, Redis lazy client, API key auth, sliding-window rate limiter, cost guard, JSON logging, lifespan shutdown, multi-stage Docker) | Tự kiểm tra tĩnh 28/28 và chạy đầy đủ `python check_production_ready.py` trong WSL2 Ubuntu đạt `PASS 12/12` (43/43 checks, image 69 MB, `docker stop` 1.2s) |
+| CP6 | Hỗ trợ hướng dẫn deploy Render (`06-lab-complete/` + Render Key Value Redis), so sánh `railway.toml` vs `render.yaml`, phân tích Cloud Run CI/CD và tạo `DEPLOYMENT.md` | Hướng dẫn cấu hình Render, bảng so sánh, mô tả 4 bước `cloudbuild.yaml` và mẫu `DEPLOYMENT.md` | Tự tạo Key Value + Web Service trên Render, đặt env vars trên Dashboard, kiểm tra thực tế URL public (`200 / 200 / 401 / 200`) và chụp ảnh bằng chứng |
+| CP7 | Hỗ trợ thêm Histogram `agent_question_length_chars`, bổ sung 2 entry `KNOWLEDGE_BASE`, viết `.github/workflows/eval.yml` và tổng hợp phần 1–3 `BENCHMARK_REPORT.md` | Đoạn code metric, 2 entry KB (`jwt`, `hpa`), workflow CI và nhận xét trade-off | Tự chạy toàn bộ 7 load test (`c1..c100`, `slow 0/0.03/0.1`) và 3 eval (`v1`, `v2`, `v2_fixed` đạt 23/23 = 100%, 0 regression), đối chiếu 100% số liệu với 10 file JSON trong `reports/` |
+| CP8 | Hỗ trợ sửa lỗi thiếu `PYTHONUSERBASE` trong `production/Dockerfile`, chạy Locust headless scaling 1 vs 3, thí nghiệm chaos kích hoạt 4 alert firing và điền mục 4–6 `BENCHMARK_REPORT.md` | Bản vá 1 dòng Dockerfile, script chạy Locust + chaos và tổng hợp phân tích tracing/alerts/scaling | Tự kiểm chứng `promtool test rules`, đối chiếu 100% số liệu `scale_1_stats.csv`/`scale_3_stats.csv`, đối chiếu `trace_id` với log JSON, chụp đủ 4 ảnh Grafana/Jaeger/Prometheus và dọn sạch stack Docker |
